@@ -15,8 +15,8 @@ public sealed class AlarmAdoDbService
         IAlarmDbService,
         IAlarmDbCache
 {
-    public AlarmAdoDbService(IAdoDatabaseFactory factory, ILogger logger)
-        : base(factory, logger) { }
+    public AlarmAdoDbService(IAdoDatabaseFactory factory, ILoggerFactory logger)
+        : base(factory, logger.CreateLogger<AlarmAdoDbService>()) { }
 
     public override ConfiguredValueTaskAwaitable<Result<RoosterGetResponse>> GetAsync(
         RoosterGetRequest request,
