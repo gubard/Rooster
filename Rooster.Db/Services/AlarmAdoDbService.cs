@@ -53,20 +53,33 @@ public sealed class AlarmAdoDbService
         await database.ExecuteAsync(
             async command =>
             {
-                await command.ExecuteNonQueryAsync(
-                    request.Creates.Select(x => x.ToAlarmEntity()).ToArray().CreateInsertQuery(),
-                    ct
-                );
+                if (request.Creates.Length != 0)
+                    await command.ExecuteNonQueryAsync(
+                        request
+                            .Creates.Select(x => x.ToAlarmEntity())
+                            .ToArray()
+                            .CreateInsertQuery(),
+                        ct
+                    );
 
-                await command.ExecuteNonQueryAsync(
-                    request
-                        .Edits.SelectMany(x => x.ToEditAlarmEntities())
-                        .Select(x => x.Id.CreateUpdateAlarmsQuery(x.GetUpdateProperties()))
-                        .ToArray(),
-                    ct
-                );
+                if (request.Edits.Length != 0)
+                {
+                    await command.ExecuteNonQueryAsync(
+                        request
+                            .Edits.SelectMany(x => x.ToEditAlarmEntities())
+                            .Select(x => x.Id.CreateUpdateAlarmsQuery(x.GetUpdateProperties()))
+                            .ToArray(),
+                        ct
+                    );
+                }
 
-                await command.ExecuteNonQueryAsync(request.DeleteIds.CreateDeleteAlarmsQuery(), ct);
+                if (request.DeleteIds.Length != 0)
+                {
+                    await command.ExecuteNonQueryAsync(
+                        request.DeleteIds.CreateDeleteAlarmsQuery(),
+                        ct
+                    );
+                }
             },
             ct
         );
