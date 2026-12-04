@@ -34,7 +34,7 @@ await WebApplication
     .CreateBuilder(args)
     .CreateAndRunZeusApp<
         IAlarmService,
-        AlarmLiteDbService,
+        AlarmAdoDbService,
         RoosterGetRequest,
         RoosterPostRequest,
         RoosterGetResponse,
