@@ -4,7 +4,6 @@ using Gaia.Models;
 using Gaia.Services;
 using Nestor.Db.LiteDb.Services;
 using Nestor.Db.Models;
-using Nestor.Db.Services;
 using Rooster.Contract.Helpers;
 using Rooster.Contract.Models;
 using Rooster.Contract.Services;
@@ -28,7 +27,7 @@ public sealed class AlarmLiteDbService
         _factoryOptions = factoryOptions;
     }
 
-    public override ConfiguredValueTaskAwaitable<RoosterGetResponse> GetAsync(
+    public override ConfiguredValueTaskAwaitable<Result<RoosterGetResponse>> GetAsync(
         RoosterGetRequest request,
         CancellationToken ct
     )
@@ -160,7 +159,7 @@ public sealed class AlarmLiteDbService
         await ExecuteAsync(Guid.NewGuid(), new(), source, ct);
     }
 
-    private async ValueTask<RoosterGetResponse> GetCore(
+    private async ValueTask<Result<RoosterGetResponse>> GetCore(
         RoosterGetRequest request,
         CancellationToken ct
     )
