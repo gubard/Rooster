@@ -13,22 +13,21 @@ DefaultBsonDocument.AddDefaultBsonDocument(
     i => new AlarmEntity { Id = i }.ToBsonDocument()
 );
 
-var key = 0;
-var migration = new Dictionary<int, SqlQuery>();
+var migration = new Dictionary<string, SqlQuery>();
 
-foreach (var (_, value) in SqliteMigration.Migrations)
+foreach (var (key, value) in SqliteMigration.Migrations)
 {
-    migration.Add(++key, value);
+    migration.Add(key, value);
 }
 
-foreach (var (_, value) in RoosterMigration.Migrations)
+foreach (var (key, value) in RoosterMigration.Migrations)
 {
-    migration.Add(++key, value);
+    migration.Add(key, value);
 }
 
-foreach (var (_, value) in IdempotenceMigration.Migrations)
+foreach (var (key, value) in IdempotenceMigration.Migrations)
 {
-    migration.Add(++key, value);
+    migration.Add(key, value);
 }
 
 await WebApplication

@@ -1,17 +1,18 @@
 using System.Collections.Frozen;
+using Nestor.Db.Models;
 
 namespace Rooster.Contract.Helpers;
 
 public static class RoosterMigration
 {
-    public static readonly FrozenDictionary<int, string> Migrations;
+    public static readonly FrozenDictionary<string, SqlQuery> Migrations;
 
     static RoosterMigration()
     {
-        Migrations = new Dictionary<int, string>
+        Migrations = new Dictionary<string, SqlQuery>
         {
             {
-                23,
+                "0000_00_00_05_01",
                 @"
 CREATE TABLE IF NOT EXISTS Alarms (
     Id TEXT PRIMARY KEY NOT NULL,
