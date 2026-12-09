@@ -8,9 +8,8 @@ using Rooster.Contract.Services;
 using Rooster.Db.Services;
 using Zeus.Helpers;
 
-DefaultBsonDocument.AddDefaultBsonDocument(
-    nameof(AlarmEntity),
-    i => new AlarmEntity { Id = i }.ToBsonDocument()
+DefaultBsonDocument.AddDefaultBsonDocument(nameof(AlarmEntity), i =>
+    new AlarmEntity { Id = i }.ToBsonDocument()
 );
 
 var migration = new Dictionary<string, SqlQuery>();
@@ -39,8 +38,6 @@ await WebApplication
         RoosterPostRequest,
         RoosterGetResponse,
         RoosterPostResponse
-    >(
-        migration.ToFrozenDictionary(),
-        "Rooster",
-        builder => builder.Services.AddSingleton(RoosterJsonContext.Default.Options)
+    >(migration.ToFrozenDictionary(), "Rooster", builder =>
+        builder.Services.AddSingleton(RoosterJsonContext.Default.Options)
     );
